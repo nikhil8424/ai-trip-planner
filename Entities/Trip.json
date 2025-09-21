@@ -1,0 +1,171 @@
+{
+    "name": "Trip",
+    "type": "object",
+    "properties": {
+      "destination": {
+        "type": "string",
+        "description": "Main travel destination"
+      },
+      "duration_days": {
+        "type": "number",
+        "description": "Number of days for the trip"
+      },
+      "budget": {
+        "type": "number",
+        "description": "Total budget in USD"
+      },
+      "travel_companions": {
+        "type": "string",
+        "enum": [
+          "solo",
+          "couple",
+          "family_with_kids",
+          "family_adult",
+          "friends",
+          "group"
+        ],
+        "description": "Type of travel companions"
+      },
+      "preferred_activities": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "adventure",
+            "culture",
+            "relaxation",
+            "food",
+            "nightlife",
+            "nature",
+            "shopping",
+            "history",
+            "art",
+            "photography"
+          ]
+        },
+        "description": "Preferred activity types"
+      },
+      "accommodation_preference": {
+        "type": "string",
+        "enum": [
+          "budget",
+          "mid_range",
+          "luxury",
+          "unique"
+        ],
+        "description": "Accommodation preference level"
+      },
+      "transportation_preference": {
+        "type": "string",
+        "enum": [
+          "walking",
+          "public_transport",
+          "rental_car",
+          "rideshare",
+          "mixed"
+        ],
+        "description": "Preferred transportation method"
+      },
+      "trip_name": {
+        "type": "string",
+        "description": "Custom name for the trip"
+      },
+      "itinerary": {
+        "type": "object",
+        "description": "Generated AI itinerary",
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day_number": {
+                  "type": "number"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "theme": {
+                  "type": "string"
+                },
+                "activities": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "time": {
+                        "type": "string"
+                      },
+                      "activity": {
+                        "type": "string"
+                      },
+                      "location": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "estimated_cost": {
+                        "type": "number"
+                      },
+                      "duration": {
+                        "type": "string"
+                      },
+                      "tips": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "daily_budget": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "overview": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "string"
+              },
+              "total_estimated_cost": {
+                "type": "number"
+              },
+              "weather_info": {
+                "type": "string"
+              },
+              "local_tips": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "packing_suggestions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "planning",
+          "generated",
+          "booked",
+          "completed"
+        ],
+        "default": "planning"
+      }
+    },
+    "required": [
+      "destination",
+      "duration_days",
+      "budget",
+      "travel_companions"
+    ]
+  }
